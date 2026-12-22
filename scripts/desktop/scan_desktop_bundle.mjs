@@ -148,6 +148,11 @@ function verifyEngineCodes() {
 }
 
 function sniff(buf) {
+  // Windows PE/COFF（.exe / .dll / .pyd）：MZ 头 + e_lfanew 处 PE\0\0 签名
+  if (buf.length >= 64 && buf[0] === 0x4d && buf[1] === 0x5a) {
+    const peOff = buf.readUInt32LE(0x3c);
+    if (peOff + 4 <= buf.length && buf[peOff] === 0x50 && buf[peOff + 1] === 0x45 && buf[peOff + 2] === 0 && buf[peOff + 3] === 0) return 'pe';
+  }
   if (buf.length >= 4) {
     const hex = buf.subarray(0, 4).toString('hex');
     if (['cffaedfe', 'feedfacf', 'cefaedfe', 'cafebabe', 'bebafeca'].includes(hex)) return 'macho';
