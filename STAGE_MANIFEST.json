@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-22T14:37:55.872Z",
+  "generatedAt": "2026-12-22T14:52:07.525Z",
   "generator": "scripts/desktop/stage_clean_repo.mjs",
   "edition": "public",
   "mode": "local-stage-preview（仅本地暂存校验，未创建仓库、未提交、未推送）",
   "sourceLab": "etf_quant_lab（正向白名单）",
   "totals": {
     "files": 109,
-    "bytes": 1403419
+    "bytes": 1404062
   },
   "toolchain": {
     "node": "v22.23.4",
@@ -18,8 +18,8 @@
   "files": [
     {
       "path": ".github/workflows/build-desktop.yml",
-      "size": 4306,
-      "sha256": "050764f3f50c19691b6c0522ddef57475178b701af192917ea2e15b536dc2e5f"
+      "size": 4553,
+      "sha256": "453625b5edf8b1bd294b9693fc87dfae9b588bdf3528a54da83c2c9be257fc8a"
     },
     {
       "path": ".gitignore",
@@ -191,8 +191,8 @@
     },
     {
       "path": "scripts/desktop/scan_desktop_bundle.mjs",
-      "size": 21450,
-      "sha256": "85bb1e0d0288a5ca9ce4f385e25d3097e9c8200e5f82a14a8df943163bb3bf3b"
+      "size": 21846,
+      "sha256": "3b4faff07ce66a78a939459d895d5babc8d4051224c7eed69e36e83f1bf68b04"
     },
     {
       "path": "scripts/desktop/scan_pyinstaller_archive.py",

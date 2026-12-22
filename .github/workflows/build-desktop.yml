@@ -61,6 +61,10 @@ jobs:
           npm ci
           python -m pip install --upgrade pip
           python -m pip install -r requirements.lock.txt
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            # uvloop 仅支持 POSIX，Windows runner 上 pip 会构建失败（不影响桌面 Sidecar/前端构建）
+            python -m pip uninstall -y uvloop || true
+          fi
       - name: 构建桌面前端（dist-desktop）
         shell: bash
         run: npm run build:desktop
