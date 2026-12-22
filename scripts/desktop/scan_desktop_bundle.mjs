@@ -70,7 +70,7 @@ const isInternalThirdParty = (rel) => /(^|[\\/])_internal[\\/]/.test(String(rel)
 // 官方第三方 wheel 构建路径中出现的 CI 构建用户名（非个人路径）
 const CI_BUILD_USERS = ['runner', 'agent', 'vsts', 'ec2-user', 'circleci', 'travis', 'builder', 'conda', 'jenkins', 'runneradmin', 'admin'];
 // 官方 python.org / python-build-standalone 发布物自带的构建机路径（属官方 Python 标准库 lib-dynload，不含任何本机个人路径）
-const OFFICIAL_PYTHON_BUILD_PATHS = [/^\/Users\/nad\/build_macos_installer(\/|$)/];
+const OFFICIAL_PYTHON_BUILD_PATHS = [/^\/Users\/nad\/build_macos_installer(\/|\0|$)/];
 function isCiUsersPath(tail) {
   if (OFFICIAL_PYTHON_BUILD_PATHS.some((rx) => rx.test(tail))) return true;
   const m = /^\/Users\/([A-Za-z0-9._-]+)(\/|$)/.exec(tail);
@@ -86,6 +86,7 @@ const TEXT_EXT = new Set([
   '.html', '.htm', '.js', '.mjs', '.cjs', '.css', '.json', '.txt', '.md', '.py', '.toml', '.cfg', '.ini',
   '.yaml', '.yml', '.rst', '.xml', '.plist', '.tpl', '.xsl', '.typed', '.rng', '.cmake', '.h', '.hpp', '.cc',
   '.c', '.pxd', '.pxi', '.pyx', '.pem', '.in', '.conf', '.sh', '.bat', '.ps1', '.gitignore', '.json5',
+  '.tab',
 ]);
 const BINARY_EXT = new Set([
   '.pyc', '.pyd', '.so', '.dylib', '.dll', '.exe', '.zip', '.png', '.icns', '.ico', '.jpg', '.jpeg', '.gif',
@@ -164,6 +165,8 @@ function sniff(buf) {
   if (buf.subarray(0, 4).toString('latin1') === 'wOFF' || buf.subarray(0, 4).toString('latin1') === 'wOF2' || buf.subarray(0, 4).toString('latin1') === 'OTTO') return 'font';
   if (buf.length > 3 && buf[0] === 0xd8 && buf[1] === 0xff) return 'jpg';
   if (buf.subarray(0, 4).toString('latin1') === 'RIFF' && buf.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';
+  // IANA TZif（tzdata / zoneinfo 无扩展名时区数据，Windows 打包 _internal\tzdata\zoneinfo\*）
+  if (buf.length >= 4 && buf.subarray(0, 4).toString('latin1') === 'TZif') return 'tzif';
   return null;
 }
 
