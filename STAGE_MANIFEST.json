@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-22T15:16:18.450Z",
+  "generatedAt": "2026-12-22T15:32:12.310Z",
   "generator": "scripts/desktop/stage_clean_repo.mjs",
   "edition": "public",
   "mode": "local-stage-preview（仅本地暂存校验，未创建仓库、未提交、未推送）",
   "sourceLab": "etf_quant_lab（正向白名单）",
   "totals": {
     "files": 109,
-    "bytes": 1404306
+    "bytes": 1404312
   },
   "toolchain": {
     "node": "v22.23.4",
@@ -18,8 +18,8 @@
   "files": [
     {
       "path": ".github/workflows/build-desktop.yml",
-      "size": 4797,
-      "sha256": "854042f1b7d583e277d0cfc7056d8f4e5d3857bd1763da4904c28e97331dd6ae"
+      "size": 4800,
+      "sha256": "64c99fd6cbe0115ac837b38d5adb9bff7dd038c0874b6ddcd926076b900b082e"
     },
     {
       "path": ".gitignore",
@@ -165,8 +165,8 @@
     },
     {
       "path": "package.json",
-      "size": 937,
-      "sha256": "53e7e4b32d416e74a06aa8b5a3106813bfc80a5c1b210169230a5c12c705cc33",
+      "size": 940,
+      "sha256": "b5408b63d5553304f92b104cdce4436d12035b03f9b3fef49afbf711c28ce8fd",
       "transformed": "仅保留桌面构建脚本（依赖与锁文件不变）"
     },
     {

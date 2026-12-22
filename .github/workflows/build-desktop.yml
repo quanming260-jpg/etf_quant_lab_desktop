@@ -99,7 +99,7 @@ jobs:
           # 去掉构建机绝对路径（Rust 标准库/registry 与项目路径重映射）；CI=true 让 macOS DMG 在无 Finder 自动化环境下跳过美化脚本
           export RUSTFLAGS="--remap-path-prefix=${HOME}/.cargo=/cargo --remap-path-prefix=${HOME}/.rustup=/rustup --remap-path-prefix=${PWD}=/build/etf_quant_lab"
           export CI=true
-          npx tauri build --no-default-features --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+          npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} -- --no-default-features
       - name: 构建后防泄漏扫描（EQL_EDITION=public）
         shell: bash
         env:
