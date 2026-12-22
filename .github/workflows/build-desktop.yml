@@ -60,10 +60,13 @@ jobs:
         run: |
           npm ci
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.lock.txt
           if [ "${{ matrix.platform }}" = "windows" ]; then
-            # uvloop 仅支持 POSIX，Windows runner 上 pip 会构建失败（不影响桌面 Sidecar/前端构建）
-            python -m pip uninstall -y uvloop || true
+            # uvloop 仅支持 POSIX，Windows runner 上 pip 无法构建（也不被桌面 Sidecar/前端使用）；
+            # 在安装前剔除，避免 pip 解析到 uvloop 时直接失败
+            grep -viE '^uvloop([<=>~!]=?|[[:space:]])' requirements.lock.txt > requirements.win.txt
+            python -m pip install -r requirements.win.txt
+          else
+            python -m pip install -r requirements.lock.txt
           fi
       - name: 构建桌面前端（dist-desktop）
         shell: bash
