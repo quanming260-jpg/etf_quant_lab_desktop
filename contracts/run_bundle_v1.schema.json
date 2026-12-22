@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eql.desktop.run_bundle.v1",
+  "title": "ETF Quant Lab Desktop RunBundle v1",
+  "description": "与 src/types.ts 的 RunBundle 兼容：summary/daily/orders/closed/rounds。",
+  "type": "object",
+  "required": ["summary", "daily", "orders", "closed"],
+  "properties": {
+    "summary": {
+      "type": "object",
+      "required": ["run", "headline", "target", "metrics", "monthly", "yearly", "rolling", "distribution", "drawdowns", "attribution", "ledger", "benchmark", "conventions"],
+      "properties": {
+        "run": {
+          "type": "object",
+          "required": ["run_id", "strategy_id", "strategy_name", "strategy_version", "engine_code", "engine_label", "engine_status", "window", "window_label", "capital", "start", "end", "n_days", "n_filled", "n_unfilled", "cost_model", "audit_status", "series_kind"]
+        },
+        "headline": {
+          "type": "object",
+          "required": ["final_equity", "total_return", "cagr", "mdd", "avg_position", "n_filled", "n_closed", "mdd_trough_date", "mdd_recovered"]
+        },
+        "ledger": {
+          "type": "object",
+          "required": ["passed", "rows_checked", "max_eq_err", "max_cash_err", "max_rec_err", "share_mismatch_days", "tolerance", "commission_rule_ok", "lot_violations", "price_rule_violations"]
+        }
+      }
+    },
+    "daily": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["d", "eq", "nav", "cash", "rec", "mv", "w", "nh", "pos", "pnl", "dd", "gross", "gap", "div", "comm", "slip", "resid"],
+        "properties": {
+          "d": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["c", "q", "px", "mv"],
+              "properties": { "c": { "type": "string" }, "q": { "type": "number" }, "px": { "type": ["number", "null"] }, "mv": { "type": ["number", "null"] }, "src": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seq", "sig_date", "exec_date", "code", "side", "kind", "shares", "filled", "reason", "reason_label", "open_px", "exec_px", "notional", "comm", "slip_cost", "pre_shares", "post_shares"],
+        "properties": {
+          "kind": { "enum": ["buy", "add", "sell", "reduce", "blocked"] },
+          "filled": { "type": "boolean" }
+        }
+      }
+    },
+    "closed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trade_id", "code", "buy_date", "sell_date", "hold_tdays", "exit_reason", "exit_label", "exit_category", "sell_open_px", "sell_shares", "net_pnl", "ret_pct", "div_earned", "comm_total", "slip_total", "win"]
+      }
+    },
+    "rounds": { "type": "array" }
+  }
+}

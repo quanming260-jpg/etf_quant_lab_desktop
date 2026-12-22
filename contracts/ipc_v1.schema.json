@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eql.desktop.ipc.v1",
+  "title": "ETF Quant Lab Desktop worker IPC v1 (NDJSON)",
+  "description": "stdin/stdout 每行一个 UTF-8 JSON 控制消息；字段含 protocol/version/job_id/seq/type/payload。",
+  "type": "object",
+  "required": ["protocol", "version", "job_id", "seq", "type", "payload"],
+  "properties": {
+    "protocol": { "const": "eql-ipc" },
+    "version": { "const": 1 },
+    "job_id": { "type": "string" },
+    "seq": { "type": "integer", "minimum": 0 },
+    "type": { "enum": ["hello", "progress", "completed", "failed", "cancelled"] },
+    "payload": { "type": "object" }
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "generatedAt": "2026-12-22T14:37:55.872Z",
+  "generator": "scripts/desktop/stage_clean_repo.mjs",
+  "edition": "public",
+  "mode": "local-stage-preview（仅本地暂存校验，未创建仓库、未提交、未推送）",
+  "sourceLab": "etf_quant_lab（正向白名单）",
+  "totals": {
+    "files": 109,
+    "bytes": 1403419
+  },
+  "toolchain": {
+    "node": "v22.23.4",
+    "plan": {
+      "macos": "aarch64-apple-darwin → .dmg",
+      "windows": "x86_64-pc-windows-msvc → NSIS .exe"
+    }
+  },
+  "files": [
+    {
+      "path": ".github/workflows/build-desktop.yml",
+      "size": 4306,
+      "sha256": "050764f3f50c19691b6c0522ddef57475178b701af192917ea2e15b536dc2e5f"
+    },
+    {
+      "path": ".gitignore",
+      "size": 117,
+      "sha256": "a1c04efca34dfa6b1f571be1532a9c2af297e699996383eec5111436f13b029d"
+    },
+    {
+      "path": "contracts/ipc_v1.schema.json",
+      "size": 672,
+      "sha256": "c46c51617cba56db9322b87fa37f114138ec9d9f33279ac6876d472a064ac696"
+    },
+    {
+      "path": "contracts/run_bundle_v1.schema.json",
+      "size": 2932,
+      "sha256": "634de8020d19892f272eb0aa67ff0302aec89491b9508f9fe3090a048fa525b3"
+    },
+    {
+      "path": "contracts/sdk_v1.md",
+      "size": 4430,
+      "sha256": "609003545740537bbf7ac2f5d463bb82ddd42bf1c7656862e2cf14922dd307e4"
+    },
+    {
+      "path": "contracts/synthetic_vectors.json",
+      "size": 2059,
+      "sha256": "e04e0a54b71d026432043690f55a062222186b82a0a81bad7a97c0731d11797b"
+    },
+    {
+      "path": "desktop/api.ts",
+      "size": 3709,
+      "sha256": "8cee94c087594c04b807fdca5a8801583f456c4e31370f40740554439a53e293"
+    },
+    {
+      "path": "desktop/bridge.ts",
+      "size": 7451,
+      "sha256": "0bece5e5f12d61c1eb4c3961998e10c816d6d707220a47f0057c86b4297fd894"
+    },
+    {
+      "path": "desktop/extraPanelStub.tsx",
+      "size": 617,
+      "sha256": "e98432aa4bfcb46815c994cd1d0abffddb0b43296d64b91f7e953bd0925087c5",
+      "transformed": "public 隔离版空面板桩"
+    },
+    {
+      "path": "desktop/index.html",
+      "size": 325,
+      "sha256": "c76b14cb341558aa9941f32a8fae3a70ada4058c8a155edc038d177798b46648"
+    },
+    {
+      "path": "desktop/main.tsx",
+      "size": 1147,
+      "sha256": "f99d4cff3b4a8f502a7d342b19a1017972352a9da8c4a022e196217b41b5589b"
+    },
+    {
+      "path": "desktop/presetsFallback.ts",
+      "size": 263,
+      "sha256": "1f67d175494d9a2407346defeac2bf45f5024a737064b2411978b14bbc140824",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "desktop/RunPanel.tsx",
+      "size": 32633,
+      "sha256": "4be014404bd3297109d07d5d7614e8c08d5bfc5dc6ccf1743953482be00b43e8",
+      "transformed": "public 隔离版改写"
+    },
+    {
+      "path": "engine/__init__.py",
+      "size": 141,
+      "sha256": "0a9af0d4646e897638adb1555ff40173599b929cc07a4feba5d709ea4db2d228"
+    },
+    {
+      "path": "engine/backtest.py",
+      "size": 35359,
+      "sha256": "37421c49340731753c6e4ee3b006821826fd945b491c869521943404a9e6a1f2"
+    },
+    {
+      "path": "engine/bundle.py",
+      "size": 17958,
+      "sha256": "1a068a4614847d3924af2d5bd04dee9c002876a30d9034feae6c694803c2384a"
+    },
+    {
+      "path": "engine/desktop_service.py",
+      "size": 49612,
+      "sha256": "ca807a9ca6ad3714bfbf3e8475dce0edbf78ad6b611de3ece9379c3e9fcb8639"
+    },
+    {
+      "path": "engine/edition_features.py",
+      "size": 779,
+      "sha256": "656d136ac0102fa881c11310803b1307f15d97dd179e3548b92f7f1845c4a0e1",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "engine/edition.py",
+      "size": 273,
+      "sha256": "43614af0e4497da04f02784afbdddf7876c81a3077a48aadf9f64482794fc020",
+      "transformed": "public 隔离版改写"
+    },
+    {
+      "path": "engine/ledger.py",
+      "size": 10392,
+      "sha256": "4f65e09730393a360c0f78635f29207dedb12f32e3038ee125422f1f5c9ced35"
+    },
+    {
+      "path": "engine/market_data.py",
+      "size": 19701,
+      "sha256": "5c6651020b96b1136038919b00c0575b9b03715136b48561f655cd6dd36ed9c9",
+      "transformed": "public 隔离版改写"
+    },
+    {
+      "path": "engine/market_store.py",
+      "size": 53001,
+      "sha256": "306e5371c2a92318a6746fda21c9d40fe855f8fe28bac59dfc6fb66c8b4d7a36"
+    },
+    {
+      "path": "engine/metrics.py",
+      "size": 21029,
+      "sha256": "98a788d12038e690eaa02f72141dab2a3f03b8ba6e465a47f21081ea63579ca3"
+    },
+    {
+      "path": "engine/presets.py",
+      "size": 4646,
+      "sha256": "b3a83c145fbd1324445250440801bb8e20ee68fac11583122518beb60a52a1ea",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "engine/sdk.py",
+      "size": 5264,
+      "sha256": "da47b1a273969000fba050f49101b4cb5ab835d6d0c05ef94412db1ea03f8e49"
+    },
+    {
+      "path": "engine/sidecar_main.py",
+      "size": 14764,
+      "sha256": "95368bf7f26da84ca4534e491f0616903be80dc1b2d0b5fbb025f8aaa15fe617"
+    },
+    {
+      "path": "engine/worker.py",
+      "size": 9216,
+      "sha256": "e7a7d636f08e3dadc570c419516e5d907e883341dd6a9f44d09607ee3da72805"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 71133,
+      "sha256": "67cf6224e6f2def8516f03f0cd54db19e9ada5fc0ab37687f7b6fe9de1f2e287"
+    },
+    {
+      "path": "package.json",
+      "size": 937,
+      "sha256": "53e7e4b32d416e74a06aa8b5a3106813bfc80a5c1b210169230a5c12c705cc33",
+      "transformed": "仅保留桌面构建脚本（依赖与锁文件不变）"
+    },
+    {
+      "path": "requirements.lock.txt",
+      "size": 1016,
+      "sha256": "2dd3c4d1203ff8120606434ef46c405aa3fb0e27ccc60f4d3f301435ac355db7"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 190,
+      "sha256": "e5425f755bfe5d769d3520bf67f6237db7861f85e2de0c40d8f7c67d3b584642"
+    },
+    {
+      "path": "scripts/desktop/build_sidecar.py",
+      "size": 23069,
+      "sha256": "2a557b25c826d8315e648427927695a41d93a1876c9d802b39f3e3b4cd195dd8"
+    },
+    {
+      "path": "scripts/desktop/make_icon.py",
+      "size": 3886,
+      "sha256": "c97bae5c02ebb874100a07619e11d328401730da701e24db0e4f93dd398ab193"
+    },
+    {
+      "path": "scripts/desktop/scan_desktop_bundle.mjs",
+      "size": 21450,
+      "sha256": "85bb1e0d0288a5ca9ce4f385e25d3097e9c8200e5f82a14a8df943163bb3bf3b"
+    },
+    {
+      "path": "scripts/desktop/scan_pyinstaller_archive.py",
+      "size": 5725,
+      "sha256": "c416ad2ac1af51a7d20f2a5fd9a881d4fd05fb811ab0e0abb9dfc6268dd24fb4"
+    },
+    {
+      "path": "scripts/desktop/sidecar_launcher.rs",
+      "size": 2188,
+      "sha256": "cc363722032540f7c34e44ac580b09044ea1f797f6a1ca66259858a9a05db47e"
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "size": 39,
+      "sha256": "487059eaf8a947b80f20a9aacac038a5047b2ad69d2401b827376c67d6fe847f"
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "size": 438,
+      "sha256": "3c7fa33a2a0a9fedfd55dee82ca06e1eb1972b69a8423957fad7805ebf4ddca4"
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "size": 100074,
+      "sha256": "3f559e74c84825825787d76841eee0665e162e5228b406c493ff4486a3e7605e"
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "size": 736,
+      "sha256": "6b6a9e2e65d89e34e2cd81bcbd9d687bc4bf0283cffdaa97f65063194d65174e",
+      "transformed": "public 隔离版改写"
+    },
+    {
+      "path": "src-tauri/icons/128x128.png",
+      "size": 7480,
+      "sha256": "6e982dc1ffb903d82e7296e41619834942f4ff355b7ce0fcfea71d9377212be9"
+    },
+    {
+      "path": "src-tauri/icons/128x128@2x.png",
+      "size": 15852,
+      "sha256": "bbf471273c4c75787d2adf0aa93578adae6fff02b716a403117c7504d9b32ac1"
+    },
+    {
+      "path": "src-tauri/icons/32x32.png",
+      "size": 1435,
+      "sha256": "539ec973d5dfb061dd17cb86f573883f1033ba798724fdb74ebf9f7b35aebe4a"
+    },
+    {
+      "path": "src-tauri/icons/64x64.png",
+      "size": 3334,
+      "sha256": "20449477e3755064c7eb54134035058330daae5bf23d69ac8d5cea4b40e5e33c"
+    },
+    {
+      "path": "src-tauri/icons/app-icon.png",
+      "size": 12641,
+      "sha256": "390af89424def0ecff6ce1b64c288fa445ea1619d82da29f781cbd946ea586fa"
+    },
+    {
+      "path": "src-tauri/icons/icon.icns",
+      "size": 115942,
+      "sha256": "7de5c4c386b55d30f3a54104a09aaa6ebc04fc5a302a2a2f443fc88b10a3990e"
+    },
+    {
+      "path": "src-tauri/icons/icon.ico",
+      "size": 26641,
+      "sha256": "98babc269947cedd56a23b601e41ba0e6b3bca81613f2dd8927a3c30af7b4ce8"
+    },
+    {
+      "path": "src-tauri/icons/icon.png",
+      "size": 29214,
+      "sha256": "d32d887e14e884e61bac28598d9451ad96f765250a4ee9e6ed9b91aa05a8d147"
+    },
+    {
+      "path": "src-tauri/icons/Square107x107Logo.png",
+      "size": 6130,
+      "sha256": "730d84b3e08ec2fd98beb76c6e89d212480a4dcd3647d87cf105987f917102bd"
+    },
+    {
+      "path": "src-tauri/icons/Square142x142Logo.png",
+      "size": 8550,
+      "sha256": "08a74659dda96088ab8acef0cfcc00c7c467404d4730de05cea90fd78d13a83a"
+    },
+    {
+      "path": "src-tauri/icons/Square150x150Logo.png",
+      "size": 9083,
+      "sha256": "813270f9fcaecba2256cea348d3ca16bb7134cea788893a21dd8cdd2a903aa0b"
+    },
+    {
+      "path": "src-tauri/icons/Square284x284Logo.png",
+      "size": 17801,
+      "sha256": "4557a1c6506f83120bf2ed743b98300b535d61bdd462cac01341921820683606"
+    },
+    {
+      "path": "src-tauri/icons/Square30x30Logo.png",
+      "size": 1407,
+      "sha256": "c6bcab2961e29735a34e09472605963044a12ef06c563359cd77c37d20459283"
+    },
+    {
+      "path": "src-tauri/icons/Square310x310Logo.png",
+      "size": 19081,
+      "sha256": "1669169fafd8631c6e2512b56a354367161cde4c9c00c67f7ae51cd6a4f00347"
+    },
+    {
+      "path": "src-tauri/icons/Square44x44Logo.png",
+      "size": 2160,
+      "sha256": "26b3acad3c9e8ad7a439894d9cadfffc7ed810b5f904404879ec88efc237b11c"
+    },
+    {
+      "path": "src-tauri/icons/Square71x71Logo.png",
+      "size": 3690,
+      "sha256": "d56cd6cf2bb609dd26686e184d5d102a9b6f47bb55e09aacae3ceb5316b5d345"
+    },
+    {
+      "path": "src-tauri/icons/Square89x89Logo.png",
+      "size": 4747,
+      "sha256": "297755a9c442c3c822ba2c1afbb46b64540d817a438e574a000a31287de5c9e5"
+    },
+    {
+      "path": "src-tauri/icons/StoreLogo.png",
+      "size": 2521,
+      "sha256": "b3c8abb0f9c516ee382930cecba9daf6b02588bfcee69e44068a26912b1d3315"
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "size": 27496,
+      "sha256": "c23808155514399a3bdb08f28d34be3b4f02c81868d7903ee12cbf8df28ea9e9",
+      "transformed": "public 隔离版改写"
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "size": 196,
+      "sha256": "6aa8dd5e4938f64d122afaebc8440d093dcc1bf54fd3abf244ca559dfdc158b0"
+    },
+    {
+      "path": "src-tauri/src/sidecar.rs",
+      "size": 30155,
+      "sha256": "566b79174f92452b8578ede2e4c49b1b32119418d5091b18387a2d27dff20534"
+    },
+    {
+      "path": "src-tauri/src/tokens.rs",
+      "size": 3335,
+      "sha256": "3d26dc925bee43178c06716f22c5f42737a6bb2dd6d2161a23a6a2f154aca794"
+    },
+    {
+      "path": "src-tauri/src/window_state.rs",
+      "size": 7034,
+      "sha256": "809051e87d921f453c8de6d1facfa331947a4424c0e6a1b333689e3dcb5197d8"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "size": 1524,
+      "sha256": "dd5a151b0a6d05e19bcafaa852dc07484f77a0fd45c97b213a78bccf077d8442"
+    },
+    {
+      "path": "src/App.tsx",
+      "size": 1943,
+      "sha256": "ce5ee12b502ba5dda33d646fadc353f95268ca412b5ae66fb8a92f141579954d"
+    },
+    {
+      "path": "src/components/AccountCharts.tsx",
+      "size": 47211,
+      "sha256": "68bd35ff3303281ee47359c427d2106496fbd060386ba1de2c4ab3258f397491"
+    },
+    {
+      "path": "src/components/EChart.tsx",
+      "size": 2683,
+      "sha256": "bc164e4e454a06cba43d5fd069ba1f276d4ed156576b6ebdd46f8cc728be11bb"
+    },
+    {
+      "path": "src/components/KLineChart.tsx",
+      "size": 44658,
+      "sha256": "e863c7a059e8e7b817af1ad94aa7cef90a50ee0b28472d82bd1e132708bb7691"
+    },
+    {
+      "path": "src/components/Shell.tsx",
+      "size": 6589,
+      "sha256": "2b5a00e34fae9d85138328eeb2c2d6dbef24717804f24c52732163ac2891e9f5"
+    },
+    {
+      "path": "src/components/StrategyDocModal.tsx",
+      "size": 7758,
+      "sha256": "b265cd85569618a17dab563a1c012ea1c8b748e9e142b3b280a3b306131cfcfe"
+    },
+    {
+      "path": "src/edition.ts",
+      "size": 604,
+      "sha256": "c8132753506ec45886b8c46390b4f4662a96d7a5475d019df6c9318353cf578b"
+    },
+    {
+      "path": "src/globals.d.ts",
+      "size": 153,
+      "sha256": "00213ecd830cce6176156df78d17f3f68b784502fd1168d0005f3acf5971c76c"
+    },
+    {
+      "path": "src/lib/api.ts",
+      "size": 1401,
+      "sha256": "c3960efd4b411da44990a59912c4e3994c11859f8255d6c541a45d1c78fad7e0"
+    },
+    {
+      "path": "src/lib/blind.ts",
+      "size": 7184,
+      "sha256": "70931d9017c79e52b508bd280c9612b1510e848474cfd9a2fcdfc6a279d0d1b9"
+    },
+    {
+      "path": "src/lib/date.ts",
+      "size": 167,
+      "sha256": "3d4bf7856da7eddd93d988bf3d16209c10e82718fd83fccba6ba70b3d21a12e4"
+    },
+    {
+      "path": "src/lib/demo.ts",
+      "size": 10599,
+      "sha256": "5a355b35a177076f9bd3a1001cbd4a5c875238d3ec757664d5fd723bb102d62f"
+    },
+    {
+      "path": "src/lib/demoData.ts",
+      "size": 3281,
+      "sha256": "e13aec8a530e9c327faceb337d1f037a59bbb430fff4a4c00283665acce3fbab",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "src/lib/enrich_factor.ts",
+      "size": 770,
+      "sha256": "6cbf01e1e7374d4bed8363d739110fd1a37012721da360480d1cbe0dc793d417"
+    },
+    {
+      "path": "src/lib/enrich.ts",
+      "size": 15239,
+      "sha256": "0ed22c5aa518ac0cf89ac751d2c1fe9b68fdb63d04934176e010ac626e44a7c1"
+    },
+    {
+      "path": "src/lib/format.ts",
+      "size": 3312,
+      "sha256": "19d6f26a18358ccfcb50730979a2729bb85b005d2500bbb09c66b1c086a8bc74"
+    },
+    {
+      "path": "src/lib/indicators.ts",
+      "size": 9036,
+      "sha256": "71dca7c8548549f0e52209f3f30409612369d8a10c7578e6e6e99be312938456",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "src/lib/kline.ts",
+      "size": 14717,
+      "sha256": "3e776ce24b11bf970d7f1d5c181899c1210be4d2f6648619e3aa1c208c18a1c4"
+    },
+    {
+      "path": "src/lib/legacyNotes.ts",
+      "size": 838,
+      "sha256": "ee62cd0d7fa5bfffba30bf06e6f9e11db729a3b91484e7416b85c0a6503eab41",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "src/lib/normalize.ts",
+      "size": 10432,
+      "sha256": "9b46dce6e538901881a6f054b377ac8e75889ca83dfe1860337b5d0735e38ff1"
+    },
+    {
+      "path": "src/lib/strategyDocs.ts",
+      "size": 7044,
+      "sha256": "1dcabcdc63c807aa07ac7cc4c294aa560f87fecf3797b62556c4fc8b3de362cf",
+      "transformed": "public 隔离版替换"
+    },
+    {
+      "path": "src/main.tsx",
+      "size": 900,
+      "sha256": "8a0a588d017feff8af0f4197b58e37457112e84b010ab6bd400fdbb41193051d"
+    },
+    {
+      "path": "src/pages/Audit.tsx",
+      "size": 26599,
+      "sha256": "4505da0cbad62eeebf8a1f341e8ce4419a8f900c171375b7f2783f85bc134d15"
+    },
+    {
+      "path": "src/pages/Compare.tsx",
+      "size": 17546,
+      "sha256": "b1776dec39b71d7e12182430485727b2fafa475dbc675090cecdd7546a82335b"
+    },
+    {
+      "path": "src/pages/Drawdown.tsx",
+      "size": 15765,
+      "sha256": "c7fd4a4872dfbda6cb23ebe1813ee40733f94553ceefe6d13c67030723c4f916"
+    },
+    {
+      "path": "src/pages/ImportPage.tsx",
+      "size": 5308,
+      "sha256": "44c9834447e2692fda305c4fdf085d9cd4c40316d38646303078c0def9e64d0a"
+    },
+    {
+      "path": "src/pages/Overview.tsx",
+      "size": 77171,
+      "sha256": "49180909999f1ad938fb43f5d2fde278b5d022bdf0a2fccf26e0bbb0a2f2f196"
+    },
+    {
+      "path": "src/pages/Performance.tsx",
+      "size": 23608,
+      "sha256": "00a6ce02a1baf24d97adf40d1eb1193e2304ea6db6b0bb6a248d5e02f5a307b6"
+    },
+    {
+      "path": "src/pages/Positions.tsx",
+      "size": 22356,
+      "sha256": "0af952c4912af35b008a1030fdc349c5e72e2eca09a641a7d99caed490baf5ce"
+    },
+    {
+      "path": "src/pages/Trades.tsx",
+      "size": 27249,
+      "sha256": "9a2a1f30ffc268e18e5c6b2d54fe0b97987743bb6dca16395b8b27afa4b47d07"
+    },
+    {
+      "path": "src/pages/Versions.tsx",
+      "size": 13010,
+      "sha256": "0f519448cd7df76c399aebc4e5109c1612e1a8f03e33b1a51466ff0a609a7960"
+    },
+    {
+      "path": "src/providers/demo.ts",
+      "size": 1320,
+      "sha256": "6b45070b720f37058fe0e1062b0f59c7421d3d8a4e2100ac546dd1510b9d2e7e"
+    },
+    {
+      "path": "src/providers/desktop.ts",
+      "size": 436,
+      "sha256": "dee416967b8f6ddd2de7d8fbb762a1a40e1c5c264b14df1ad92cb204d0389ba8"
+    },
+    {
+      "path": "src/providers/httpProvider.ts",
+      "size": 4440,
+      "sha256": "4684258cd4d2bec268080580a56208a93b5cc3937d2d4acf7e1d9c3c56b7dc56"
+    },
+    {
+      "path": "src/providers/local.ts",
+      "size": 297,
+      "sha256": "ffedf79ff7e1ff37d0fe83074c94626de1a9cbe694be2a7023315692510e14da"
+    },
+    {
+      "path": "src/providers/registry.ts",
+      "size": 707,
+      "sha256": "017251d9409316385849c7ca83c84324405a9e8bbc6afa3d7ff927ece57a357b"
+    },
+    {
+      "path": "src/providers/tauriInvoke.ts",
+      "size": 1246,
+      "sha256": "5dc734166b53fb148956f7ae890f80594bad6fee2646d17d2d145ccbd5fa99ac"
+    },
+    {
+      "path": "src/providers/tauriProvider.ts",
+      "size": 2964,
+      "sha256": "c858e0bcf33453aff5c30a56e0d4ca9a27abd0479a5446eca5812fb0962889ba"
+    },
+    {
+      "path": "src/providers/types.ts",
+      "size": 834,
+      "sha256": "027baf643bd3c4173536f5426e481c0bd0cd22db382e8b6d072fb2376b215fd6"
+    },
+    {
+      "path": "src/state/store.tsx",
+      "size": 19656,
+      "sha256": "ba72cd30cc2fdce8594ad21e179ace941212270a540fea67c76282880aa47c47"
+    },
+    {
+      "path": "src/theme.css",
+      "size": 32211,
+      "sha256": "85d2b97f2a0d6699988a8a41acbdf92e3cb2394c73a7bd380f13f1554b207ee7"
+    },
+    {
+      "path": "src/types.ts",
+      "size": 20586,
+      "sha256": "bca04bb4f441121d1e792cafd5982ed0de73fe100c14e28694e8d385bcb0919e"
+    },
+    {
+      "path": "tsconfig.desktop.json",
+      "size": 651,
+      "sha256": "c04a8337da3aead63257c17fd6691e58ab4ca5477fc72fb474f897a5481ba0ee"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 510,
+      "sha256": "53e05bcaa43b97c773368e4b08a84d82a8156f58bfe23e908714c578a7e1e5bc"
+    },
+    {
+      "path": "vite.desktop.config.ts",
+      "size": 1304,
+      "sha256": "168a973c9c9836395a09ad6175d42fd59065cbb7862babf067f2cb91a4b8af4c",
+      "transformed": "public 隔离版改写"
+    }
+  ]
+}

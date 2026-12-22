@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "仅本地主窗口的最小权限：只允许监听/取消监听后端事件；不开放文件系统、Shell、HTTP、剪贴板或任意窗口/远程 URL 能力。所有文件与网络操作均经 Rust 枚举窄命令完成。",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

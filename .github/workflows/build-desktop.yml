@@ -1,0 +1,114 @@
+# ETF Quant Lab 桌面版构建（EQL_EDITION=public；暂存预演生成；正式启用前请在对应独立仓库受保护标签下运行，
+# 并将 actions 固定到内部审阅后的 commit SHA、按需配置代码签名凭据——凭据仅对受保护发布任务可见）
+name: build-desktop-public
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+env:
+  EQL_EDITION: public
+
+jobs:
+  build-desktop:
+    name: ${{ matrix.platform }} (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos
+            os: macos-latest
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+            artifact: etf-quant-lab-public-macos-arm64
+          - platform: windows
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundles: nsis
+            artifact: etf-quant-lab-public-windows-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: 记录实际 runner 与工具链
+        shell: bash
+        run: |
+          echo "runner=$RUNNER_OS/$RUNNER_ARCH edition=$EQL_EDITION"
+          uname -a || true
+          node -v
+          node -p "process.platform + '-' + process.arch"
+          python --version
+          python -c "import platform; print('python-arch=' + platform.machine())"
+          rustc -vV
+          cargo -V
+      - name: 安装锁定依赖
+        shell: bash
+        run: |
+          npm ci
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock.txt
+      - name: 构建桌面前端（dist-desktop）
+        shell: bash
+        run: npm run build:desktop
+      - name: 构建 PyInstaller onedir Sidecar 与固定启动器
+        shell: bash
+        run: python scripts/desktop/build_sidecar.py --target-triple ${{ matrix.target }} --edition public
+      - name: 校验打包二进制架构
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "macos" ]; then
+            lipo -archs src-tauri/binaries/etf-sidecar-dist/etf-sidecar | grep -q arm64
+            lipo -archs src-tauri/binaries/etf-sidecar-${{ matrix.target }} | grep -q arm64
+          else
+            python - <<'PY'
+          import struct
+          p = 'src-tauri/binaries/etf-sidecar-dist/etf-sidecar.exe'
+          b = open(p, 'rb').read(1024)
+          assert b[:2] == b'MZ'
+          off = struct.unpack_from('<I', b, 0x3c)[0]
+          assert b[off:off + 4] == b'PE\x00\x00'
+          print('pe-ok')
+          PY
+          fi
+      - name: 构建安装包（Windows NSIS .exe / macOS Apple Silicon .dmg）
+        shell: bash
+        run: |
+          # 去掉构建机绝对路径（Rust 标准库/registry 与项目路径重映射）；CI=true 让 macOS DMG 在无 Finder 自动化环境下跳过美化脚本
+          export RUSTFLAGS="--remap-path-prefix=${HOME}/.cargo=/cargo --remap-path-prefix=${HOME}/.rustup=/rustup --remap-path-prefix=${PWD}=/build/etf_quant_lab"
+          export CI=true
+          npx tauri build --no-default-features --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+      - name: 构建后防泄漏扫描（EQL_EDITION=public）
+        shell: bash
+        env:
+          EQL_SCAN_PYTHON: python
+        run: node scripts/desktop/scan_desktop_bundle.mjs --edition public
+      - name: 汇总安装包与 SHA-256
+        shell: bash
+        run: |
+          mkdir -p release
+          if [ "${{ matrix.platform }}" = "macos" ]; then
+            cp src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg release/
+          else
+            cp src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*.exe release/
+          fi
+          cd release
+          if command -v shasum >/dev/null 2>&1; then shasum -a 256 * > SHA256SUMS.txt; else sha256sum * > SHA256SUMS.txt; fi
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: release/*
