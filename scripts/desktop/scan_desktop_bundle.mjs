@@ -86,11 +86,11 @@ const TEXT_EXT = new Set([
   '.html', '.htm', '.js', '.mjs', '.cjs', '.css', '.json', '.txt', '.md', '.py', '.toml', '.cfg', '.ini',
   '.yaml', '.yml', '.rst', '.xml', '.plist', '.tpl', '.xsl', '.typed', '.rng', '.cmake', '.h', '.hpp', '.cc',
   '.c', '.pxd', '.pxi', '.pyx', '.pem', '.in', '.conf', '.sh', '.bat', '.ps1', '.gitignore', '.json5',
-  '.tab',
+  '.tab', '.zi',
 ]);
 const BINARY_EXT = new Set([
   '.pyc', '.pyd', '.so', '.dylib', '.dll', '.exe', '.zip', '.png', '.icns', '.ico', '.jpg', '.jpeg', '.gif',
-  '.webp', '.woff', '.woff2', '.ttf', '.otf', '.eot', '.wasm', '.toc', '.bin', '.dat', '.car', '.pak',
+  '.lib', '.webp', '.woff', '.woff2', '.ttf', '.otf', '.eot', '.wasm', '.toc', '.bin', '.dat', '.car', '.pak',
 ]);
 const EXTENSIONLESS_NAMES = /^(?:licen[cs]e|copying|notice|authors|metadata|wheel|record|installer|requested|pkg-info|sources\.txt|coderesources|toc|etf-sidecar(?:\.exe)?|python3\.\d+|.*\.dist-info)$/i;
 
@@ -167,6 +167,8 @@ function sniff(buf) {
   if (buf.subarray(0, 4).toString('latin1') === 'RIFF' && buf.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';
   // IANA TZif（tzdata / zoneinfo 无扩展名时区数据，Windows 打包 _internal\tzdata\zoneinfo\*）
   if (buf.length >= 4 && buf.subarray(0, 4).toString('latin1') === 'TZif') return 'tzif';
+  // ar 归档（.a / .lib，MSVC 导入库 / 静态库）
+  if (buf.length >= 8 && buf.subarray(0, 8).toString('latin1') === '!<arch>\n') return 'ar';
   return null;
 }
 
@@ -200,15 +202,20 @@ function scanTextAdditions(text, hits, rel, strictCodes, edition) {
     if (text.includes(lit)) hits.push({ file: rel, issue: `含禁用字符串：${lit}` });
   }
   if (edition === 'public') scanPublicAdditions(text, hits, rel);
-  if (strictCodes) {
+  // tzdata（PyInstaller 打入的 IANA 时区数据库：zoneinfo/*.tab 等）是第三方数据，
+  // 其中的坐标/数字（如 513030）会被误判为 ETF 代码，故跳过代码检查。
+  const isTzdata = /(^|[\\/])tzdata[\\/]/.test(rel);
+  if (strictCodes && !isTzdata) {
     CODE_RX.lastIndex = 0;
     let m;
     while ((m = CODE_RX.exec(text)) !== null) {
       if (!ALLOWED_CODES.has(m[0])) hits.push({ file: rel, issue: `未授权 ETF 代码：${m[0]}` });
     }
   }
-  for (const code of BANNED_CODES) {
-    if (text.includes(code)) hits.push({ file: rel, issue: `含未授权代码：${code}` });
+  if (!isTzdata) {
+    for (const code of BANNED_CODES) {
+      if (text.includes(code)) hits.push({ file: rel, issue: `含未授权代码：${code}` });
+    }
   }
 }
 
