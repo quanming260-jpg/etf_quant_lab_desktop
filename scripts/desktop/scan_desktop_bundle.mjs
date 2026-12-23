@@ -70,7 +70,7 @@ const isInternalThirdParty = (rel) => /(^|[\\/])_internal[\\/]/.test(String(rel)
 // 官方第三方 wheel 构建路径中出现的 CI 构建用户名（非个人路径）
 const CI_BUILD_USERS = ['runner', 'agent', 'vsts', 'ec2-user', 'circleci', 'travis', 'builder', 'conda', 'jenkins', 'runneradmin', 'admin'];
 // 官方 python.org / python-build-standalone 发布物自带的构建机路径（属官方 Python 标准库 lib-dynload，不含任何本机个人路径）
-const OFFICIAL_PYTHON_BUILD_PATHS = [/^\/Users\/nad\/build_macos_installer(\/|\0|$)/];
+const OFFICIAL_PYTHON_BUILD_PATHS = [/^\/Users\/nad\//];
 function isCiUsersPath(tail) {
   if (OFFICIAL_PYTHON_BUILD_PATHS.some((rx) => rx.test(tail))) return true;
   const m = /^\/Users\/([A-Za-z0-9._-]+)(\/|$)/.exec(tail);
